@@ -1,0 +1,318 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Times New Roman",Times,serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MÔ HÌNH 3D KHAY MỨT XOAY LIÊN ĐỘNG 6 CÁNH (BẢN DÀY 10 mm)</title>
+<style>
+:root{--bg:#f6f3ee;--fg:#2a2623;--mut:#6d655d;--card:#ffffff;--bd:#d9d2c8;--ac:#b5651d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b19;--fg:#ece6dd;--mut:#a29a90;--card:#2a2724;--bd:#423d37;--ac:#e0a060}}
+:root[data-theme="dark"]{--bg:#1d1b19;--fg:#ece6dd;--mut:#a29a90;--card:#2a2724;--bd:#423d37;--ac:#e0a060}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Times New Roman",Times,serif}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hd{font-family:"Times New Roman",Times,serif;font-weight:700;text-align:center;margin:4px 0 12px;line-height:1.45}
+.hd p{margin:0}.hd .l1{font-size:19px;color:#d00000}.hd .l2,.hd .l3,.hd .l4{color:#0b3fd1}.hd .l2{font-size:17px}.hd .l3,.hd .l4{font-size:15px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hd .l1{color:#ff5a5a}:root:not([data-theme="light"]) .hd .l2,:root:not([data-theme="light"]) .hd .l3,:root:not([data-theme="light"]) .hd .l4{color:#6fa0ff}}
+:root[data-theme="dark"] .hd .l1{color:#ff5a5a}:root[data-theme="dark"] .hd .l2,:root[data-theme="dark"] .hd .l3,:root[data-theme="dark"] .hd .l4{color:#6fa0ff}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+#view{position:relative;width:100%;height:min(62vh,520px);border:1px solid var(--bd);border-radius:12px;background:var(--card);overflow:hidden;touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.ctl{display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.ctl input{width:100%;accent-color:var(--ac)}
+.ctl output{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:12px}
+.card h2{font-size:15px;margin:0 0 6px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td,th{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+.fm{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+</style>
+<div class="wrap">
+  <div class="hd">
+    <p class="l1">CUỘC THI KHOA HỌC KỸ THUẬT NĂM HỌC 2026 - 2027</p>
+    <p class="l2">Dự án kỹ thuật: KHAY MỨT XOAY LIÊN ĐỘNG 6 CÁNH</p>
+    <p class="l3">Giáo viên hướng dẫn: Nguyễn Bảo Quốc</p>
+    <p class="l4">Học sinh thực hiện: Nguyễn Thị Cẩm Ly - Lớp 9A7 Trường THCS Phú Ninh</p>
+  </div>
+  <p class="sub">Cạnh khay 60 mm · khay cao 40 (trên đáy) · thành và đáy khay dày 10 · đế và nắp dày 12 · chốt Ø3 · đơn vị mm · kéo để xoay, chụm hai ngón để thu phóng</p>
+  <div id="view"></div>
+
+  <div class="ctl"><label for="sT">Xoay nắp ↻</label><input id="sT" type="range" min="0" max="30" step="0.1" value="0" list="tk"><output id="oT">0°</output></div>
+  <datalist id="tk"><option value="0"><option value="5"><option value="10"><option value="15"><option value="20"><option value="25"><option value="30"></datalist>
+  <div class="row" id="jump"><button data-a="0">0°</button><button data-a="5">5°</button><button data-a="10">10°</button><button data-a="15">15°</button><button data-a="20">20°</button><button data-a="25">25°</button><button data-a="30">30°</button></div>
+  <div class="ctl"><label for="sE">Tháo rời</label><input id="sE" type="range" min="0" max="100" value="0"><output id="oE">0</output></div>
+
+  <div class="row" id="ctrls">
+    <button id="bPlay">▶ Chạy</button>
+    <button id="bLid" class="on">Nắp</button>
+    <button id="bTray" class="on">6 khay</button>
+    <button id="bPegLid" class="on">Chốt nắp</button>
+    <button id="bPegBase" class="on">Chốt đế</button>
+    <button id="bBase" class="on">Đế</button>
+    <button id="bDim" class="on">Kích thước</button>
+  </div>
+  <div class="row" id="views">
+    <button data-v="iso" class="on">Phối cảnh</button>
+    <button data-v="top">Trên</button>
+    <button data-v="front">Trước</button>
+    <button data-v="bottom">Đáy khay</button>
+    <button id="bReset">Đặt lại</button>
+  </div>
+
+  <div class="card">
+    <h2>Cơ chế chuyển động</h2>
+    <p class="fm" style="margin-top:0">Nắp xoay cùng chiều kim đồng hồ quanh trục tâm, từ 0° đến 30°. Mỗi chốt nắp (gắn chặt, hướng xuống) cắm vào lỗ khoét giữa bề dày thành khay nên kéo khay đi theo vòng cung. Dưới đáy mỗi khay có một rãnh thẳng, vuông góc với một cạnh khay, trượt trên chốt cố định của đế, nên khay vừa trượt ra vừa tự xoay. Chốt đế đi một chiều từ đầu rãnh này sang đầu kia; hai đầu rãnh là hai điểm chặn của nắp (0° và 30°). Ở 30° khay xoay đúng 90° và tâm khay dịch từ 104,92 mm ra 162,68 mm (vươn tối đa 163,1 mm). Khi đóng, hai khay liền kề cách đúng 1,0 mm; khi mở khe chỉ lớn lên (đã kiểm tra suốt hành trình, khe nhỏ nhất = 1,00 mm).</p>
+  </div>
+
+  <div class="card" hidden>
+    <h2>Tính toán chốt và rãnh (mm)</h2>
+    <p class="fm" style="margin-top:0">Hệ tọa độ khay: gốc ở tâm khay, x hướng ra ngoài, y theo chiều tiếp tuyến (khi đóng).</p>
+    <div class="tblwrap"><table>
+      <tr><th>Bước</th><th>Công thức</th><th>Kết quả</th></tr>
+      <tr><td>1. Khay</td><td>cạnh R = 60 · trung đoạn R√3/2</td><td>51,96 · rộng 103,92</td></tr>
+      <tr><td>2. Khoảng cách tâm khi đóng (khe 1,0)</td><td>D = R√3 + 1</td><td>104,92</td></tr>
+      <tr><td>3. Chốt nằm giữa thành (cạnh pháp tuyến 120°)</td><td>n·p = 51,96 − 5</td><td>= 46,96</td></tr>
+      <tr><td>4. Khớp 30° ↔ 90°, tâm khay về trục</td><td>y = √3(x + D/3)</td><td>cùng bước 3:</td></tr>
+      <tr><td><b>Chốt/lỗ trên khay</b></td><td></td><td><b>(−5,50 ; 51,05)</b></td></tr>
+      <tr><td>Chốt trên nắp (hệ nắp)</td><td>(D + x ; y)</td><td>(99,42 ; 51,05) · cách trục 111,8</td></tr>
+      <tr><td>5. Tâm khay khi mở 30°</td><td>x<sub>L</sub> − x<sub>R90°</sub></td><td>162,68 · khay xoay 90°</td></tr>
+      <tr><td><b>Chốt đế</b></td><td>chọn x = 124; y để rãnh ⟂ cạnh</td><td><b>(124,00 ; −7,70)</b></td></tr>
+      <tr><td>Đầu rãnh A / B</td><td>A = chốt đế − (D;0) · B = Rot(−90°)(chốt đế − (D<sub>mở</sub>;0))</td><td>(19,08 ; −7,70) / (−7,70 ; 38,68)</td></tr>
+      <tr><td><b>Rãnh</b></td><td>hướng 120° ⟂ cạnh khay</td><td><b>dài 53,56 · rộng 3,6 · sâu 4</b></td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Bảng kích thước chi tiết (mm)</h2>
+    <div class="tblwrap"><table>
+      <tr><th>Chi tiết</th><th>SL</th><th>Kích thước</th></tr>
+      <tr><td>Khay lục giác</td><td>6</td><td>cạnh 60 · rộng 103,9 (hai cạnh song song) · cao 40 trên đáy (cao 50 tính cả đáy) · khe 1,0 giữa hai khay</td></tr>
+      <tr><td>Thành khay</td><td>36 thanh</td><td>dày 10 · cao 40 (trên đáy) · lòng khay rộng 83,9</td></tr>
+      <tr><td>Đáy khay</td><td>6</td><td>dày 10</td></tr>
+      <tr><td>Đế phẳng liền khối</td><td>1</td><td>viền 7 lục giác ghép (cạnh 60,58, tâm cách nhau 104,92) · dày 12</td></tr>
+      <tr><td>Nắp phẳng liền khối</td><td>1</td><td>cùng viền với đế · dày 12 · 6 lỗ tròn Ø14 sâu 5 (không xuyên)</td></tr>
+      <tr><td>Chốt nắp (gắn chặt, hướng xuống)</td><td>6</td><td>Ø3 · dài 16 (chôn 6 vào nắp, thò 10 xuống; nắp cách khay 0,5 nên cắm vào lỗ 9,5, còn dư 2,5 đáy lỗ) · tại (99,42 ; 51,05) hệ nắp</td></tr>
+      <tr><td>Lỗ chốt trên mặt thành khay</td><td>6</td><td>Ø3,6 · sâu 12 · tại (−5,50 ; 51,05) giữa bề dày thành (cạnh hướng khay bên cạnh), còn 3,2 mỗi bên</td></tr>
+      <tr><td>Rãnh dưới đáy khay</td><td>6</td><td>rộng 3,6 · sâu 4 (đáy còn dày 6) · đường tâm dài 53,56 (tổng 57,16) · vuông góc với cạnh khay</td></tr>
+      <tr><td>Chốt cố định trên đế</td><td>6</td><td>tại (124,00 ; −7,70) · Ø3 · nhô 4,0 (rãnh sâu 4: khay cách đế 0,5 nên chốt ăn vào rãnh 3,5, đỉnh chốt còn cách trần rãnh 0,5)</td></tr>
+      <tr><td>Trục tâm</td><td>1</td><td>Ø12 · nối đế với nắp</td></tr>
+      <tr><td>Khe hở nắp/khay và khay/đế</td><td>–</td><td>0,5 trên (nắp–khay) · 0,5 dưới (khay–đế)</td></tr>
+      <tr><td>Chiều cao cả cụm</td><td>–</td><td>75 (12 + 0,5 + 50 + 0,5 + 12)</td></tr>
+      <tr><td>Bề rộng viền cả cụm</td><td>–</td><td>3D = 314,8 (khoảng cách tâm hai khay đối nhau ở vòng ngoài)</td></tr>
+    </table></div>
+    <p class="fm">Chốt thứ i và rãnh thứ i nhận được bằng cách quay mẫu trên quanh trục tâm i × 60°. Đầu chốt nắp bo tròn nhẹ để dễ vào lỗ.</p>
+  </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const R=60,W=10,H=50,BASE=10,BP=12,LT=12,GAP=1; // R = cạnh khay 60; thành & đáy khay 10; đế & nắp 12
+// GAP = khe hở 1 mm giữa hai khay liền kề khi đóng: D = R√3 + GAP. A = cạnh lục giác viền đế/nắp (ghép kín, tâm cách nhau D).
+const D=R*Math.sqrt(3)+GAP, A=D/Math.sqrt(3), RI=R-2*W/Math.sqrt(3);
+const rt=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)],d2r=Math.PI/180;
+// Chốt nắp/lỗ khay: nằm giữa bề dày thành của cạnh có pháp tuyến 120° (MID) và thoả điều kiện 30° nắp <-> 90° khay, tâm khay về trục (y=√3(x+D/3))
+const AP=R*Math.sqrt(3)/2,MID=AP-W/2,TT=(MID-D/6)/0.5,PIN=[-D/3+0.5*TT,Math.sqrt(3)/2*TT],PL=[D+PIN[0],PIN[1]];
+const DO=rt(PL,-30*d2r)[0]-rt(PIN,90*d2r)[0];
+// Chốt đế: chọn x=124; y tính để rãnh song song pháp tuyến 120° (vuông góc với cạnh khay)
+const PEG=[124,0];PEG[1]=((PEG[0]-D)*Math.sin(2*Math.PI/3)+(DO-PEG[0])*Math.cos(2*Math.PI/3))/(Math.sin(2*Math.PI/3)+Math.cos(2*Math.PI/3));
+const GA=[PEG[0]-D,PEG[1]],GB=rt([PEG[0]-DO,PEG[1]],-90*d2r),GW=3.6;
+const GL=GB[1]-GA[1],GX=GB[0]-GA[0],GN=Math.hypot(GX,GL);
+const T=[];(function(){let al=0;const f=(th,a)=>{const L=rt(PL,-th*d2r),q=rt(PIN,a),c=[L[0]-q[0],L[1]-q[1]],g=rt([PEG[0]-c[0],PEG[1]-c[1]],-a);return{c:c,d:((g[0]-GA[0])*GL-(g[1]-GA[1])*GX)/GN};};
+for(let k=0;k<=120;k++){const th=k/4;for(let n=0;n<40;n++){const e=1e-6,v=f(th,al).d,st=v/((f(th,al+e).d-v)/e);al-=Math.max(-.3,Math.min(.3,st));if(Math.abs(st)<1e-11)break;}const c=f(th,al).c;T.push([c[0],c[1],al]);}})();
+
+const host=document.getElementById('view');
+const css=getComputedStyle(document.documentElement);
+const fg=css.getPropertyValue('--fg').trim()||'#2a2623';
+const cardC=css.getPropertyValue('--card').trim()||'#ffffff';
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,1,3000);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+scene.add(new THREE.AmbientLight(0xffffff,0.72));
+const l1=new THREE.DirectionalLight(0xffffff,0.75);l1.position.set(200,400,300);scene.add(l1);
+const l2=new THREE.DirectionalLight(0xffffff,0.3);l2.position.set(-300,200,-200);scene.add(l2);
+const edgeMat=new THREE.LineBasicMaterial({color:fg,transparent:true,opacity:0.45});
+
+function hexPts(r){const p=[];for(let k=0;k<6;k++){const t=Math.PI/6+k*Math.PI/3;p.push(new THREE.Vector2(r*Math.cos(t),r*Math.sin(t)));}return p;}
+function hexShape(r,hr){const s=new THREE.Shape(hexPts(r));if(hr)s.holes.push(new THREE.Path(hexPts(hr).reverse()));return s;}
+function ext(shape,depth){const g=new THREE.ExtrudeGeometry(shape,{depth:depth,bevelEnabled:false,curveSegments:20});g.rotateX(-Math.PI/2);return g;}
+function mk(geo,col,parent,x,y,z){
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:col}));
+  m.position.set(x,y,z);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),edgeMat));
+  parent.add(m);return m;
+}
+const rot2=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+
+// Outline of the 7-hexagon flower (union of 7 tiling hexagons)
+function flower(r){
+  const cs=[[0,0]];for(let i=0;i<6;i++)cs.push([r*Math.sqrt(3)*Math.cos(i*Math.PI/3),r*Math.sqrt(3)*Math.sin(i*Math.PI/3)]);
+  const key=p=>Math.round(p[0]*100)+','+Math.round(p[1]*100);
+  const edges=new Map();
+  cs.forEach(c=>{
+    const v=[];for(let k=0;k<6;k++){const t=Math.PI/6+k*Math.PI/3;v.push([c[0]+r*Math.cos(t),c[1]+r*Math.sin(t)]);}
+    for(let k=0;k<6;k++){const a=v[k],b=v[(k+1)%6],ka=key(a),kb=key(b);const ek=ka<kb?ka+'|'+kb:kb+'|'+ka;
+      if(edges.has(ek))edges.delete(ek);else edges.set(ek,{a:a,b:b,ka:ka,kb:kb});}
+  });
+  const list=[...edges.values()],byV=new Map();
+  list.forEach((e,i)=>{[e.ka,e.kb].forEach(k=>{if(!byV.has(k))byV.set(k,[]);byV.get(k).push(i);});});
+  const pts=[],used=new Set();let e=list[0],cur=e.a,ck=e.ka;used.add(0);pts.push(cur);
+  let nk=e.kb,np=e.b;
+  for(let n=0;n<list.length;n++){
+    pts.push(np);
+    const nxt=byV.get(nk).find(i=>!used.has(i));
+    if(nxt===undefined)break;
+    used.add(nxt);const f=list[nxt];
+    if(f.ka===nk){np=f.b;nk=f.kb;}else{np=f.a;nk=f.ka;}
+  }
+  pts.pop();
+  return pts.map(p=>new THREE.Vector2(p[0],p[1]));
+}
+const FL=flower(A);
+
+// Base plate (fixed)
+const baseG=new THREE.Group();scene.add(baseG);
+mk(ext(new THREE.Shape(FL),BP),0xb98450,baseG,0,0,0);
+const pegs=new THREE.Group();scene.add(pegs);
+const pegMat=new THREE.MeshLambertMaterial({color:0x3a3a3a});
+for(let i=0;i<6;i++){const p=rot2(PEG,i*Math.PI/3);
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,8,16),pegMat);c.position.set(p[0],BP,-p[1]);pegs.add(c);}
+const axle=new THREE.Mesh(new THREE.CylinderGeometry(6,6,BP+H+LT+3,24),new THREE.MeshLambertMaterial({color:0x3a3a3a}));
+axle.position.y=(BP+H+LT+3)/2-1;pegs.add(axle);
+
+// Trays
+const gWall=ext(hexShape(R,RI),H-BASE), gBase=ext(hexShape(R),BASE);
+const grooveLen=Math.hypot(GA[0]-GB[0],GA[1]-GB[1]);
+const grooveAng=Math.atan2(GB[1]-GA[1],GB[0]-GA[0]);
+const grooveGeo=new THREE.BoxGeometry(grooveLen,0.8,GW);
+const grooveEnd=new THREE.CylinderGeometry(GW/2,GW/2,0.8,24);
+const grooveMat=new THREE.MeshBasicMaterial({color:0x2b1a0c});
+const trays=[],pins=[];
+for(let i=0;i<6;i++){
+  const g=new THREE.Group();scene.add(g);
+  mk(gBase,0xcf9a5b,g,0,0,0);mk(gWall,0xc48a4a,g,0,BASE,0);
+  const gr=new THREE.Mesh(grooveGeo,grooveMat);
+  gr.position.set((GA[0]+GB[0])/2,0.1,-(GA[1]+GB[1])/2);gr.rotation.y=grooveAng;g.add(gr);
+  [GA,GB].forEach(e=>{const ce=new THREE.Mesh(grooveEnd,grooveMat);ce.position.set(e[0],0.1,-e[1]);g.add(ce);});
+  const hole=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,0.3,20),new THREE.MeshBasicMaterial({color:0x140a02}));
+  hole.position.set(PIN[0],H+0.05,-PIN[1]);g.add(hole);
+  trays.push(g);
+}
+
+// Lid (one piece, same outline as base)
+const lid=new THREE.Group();scene.add(lid);
+const ls=new THREE.Shape(FL);
+for(let i=0;i<6;i++){const a=i*Math.PI/3,r=0.62*D;const h=new THREE.Path();h.absarc(r*Math.cos(a),r*Math.sin(a),7,0,Math.PI*2,true);ls.holes.push(h);}
+// 6 lỗ tròn Ø14 chỉ khoét sâu DEP từ mặt trên nắp, không xuyên qua (đáy lỗ còn dày LT-DEP)
+const DEP=5,lidMat=new THREE.MeshLambertMaterial({color:0xe0b074});
+const lidLow=new THREE.Mesh(ext(new THREE.Shape(FL),LT-DEP),lidMat);lid.add(lidLow);
+const lidUp=new THREE.Mesh(ext(ls,DEP),lidMat);lidUp.position.y=LT-DEP;lid.add(lidUp);
+lid.add(new THREE.LineSegments(new THREE.EdgesGeometry(ext(new THREE.Shape(FL),LT),25),edgeMat));
+for(let i=0;i<6;i++){const a=i*Math.PI/3,r=0.62*D;
+  const cg=new THREE.CylinderGeometry(7,7,DEP,48,1,true);
+  const ce=new THREE.LineSegments(new THREE.EdgesGeometry(cg,25),edgeMat);ce.position.set(r*Math.cos(a),LT-DEP/2,-r*Math.sin(a));lid.add(ce);}
+for(let i=0;i<6;i++){
+  const q=rot2([D+PIN[0],PIN[1]],i*Math.PI/3);
+  const pn=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,16,16),new THREE.MeshLambertMaterial({color:0x5b3a1e}));
+  pn.position.set(q[0],-2,-q[1]);pn.add(new THREE.LineSegments(new THREE.EdgesGeometry(pn.geometry,25),edgeMat));
+  lid.add(pn);pins.push(pn);
+}
+
+// Dimensions
+const dims=new THREE.Group();scene.add(dims);
+const dmat=new THREE.LineBasicMaterial({color:0xd2461e,depthTest:false});
+function sprite(txt,col){
+  const c=document.createElement('canvas');c.width=360;c.height=84;
+  const x=c.getContext('2d');x.fillStyle=cardC;x.globalAlpha=0.88;
+  if(x.roundRect){x.beginPath();x.roundRect(4,4,352,76,14);x.fill();}else{x.fillRect(4,4,352,76);}
+  x.globalAlpha=1;x.fillStyle=col||'#d2461e';x.font='bold 38px "Times New Roman",Times,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,180,44);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));
+  s.scale.set(72,16.8,1);s.renderOrder=10;return s;
+}
+function dim(a,b,txt){
+  const v=new THREE.Vector3().subVectors(b,a).normalize();
+  const t=(Math.abs(v.y)>0.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0)).multiplyScalar(4);
+  const geo=new THREE.BufferGeometry().setFromPoints([a,b,a.clone().add(t),a.clone().sub(t),b.clone().add(t),b.clone().sub(t)]);
+  const ln=new THREE.LineSegments(geo,dmat);ln.renderOrder=9;dims.add(ln);
+  const s=sprite(txt);s.position.copy(a).add(b).multiplyScalar(0.5);s.position.y+=11;dims.add(s);
+}
+const ex=1.5*D;
+dim(new THREE.Vector3(ex+14,BP,-30),new THREE.Vector3(ex+14,BP,30),'a = 60');
+dim(new THREE.Vector3(ex+14,BP+0.5+BASE,-50),new THREE.Vector3(ex+14,BP+0.5+H,-50),'H = 40');
+dim(new THREE.Vector3(-1.5*D,0,200),new THREE.Vector3(1.5*D,0,200),'3D = 314,8');
+
+const labs=new THREE.Group();scene.add(labs);
+const LB={base:sprite('Đế','#1f6f8b'),peg:sprite('Chốt đế + trục','#1f6f8b'),tray:sprite('6 khay','#1f6f8b'),lid:sprite('Nắp','#1f6f8b')};
+Object.values(LB).forEach(l=>{l.position.x=-270;labs.add(l);});
+
+// Pose
+const sT=document.getElementById('sT'),sE=document.getElementById('sE');
+function pose(th){
+  const f=Math.min(Math.max(th,0),30)*4,i=Math.min(Math.floor(f),119),u=f-i,a=T[i],b=T[i+1];
+  return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];
+}
+function update(a){
+  const th=(typeof a==='number')?a:+sT.value,e=+sE.value,p=pose(th);
+  for(let i=0;i<6;i++){
+    const q=rot2([p[0],p[1]],i*Math.PI/3);
+    trays[i].position.set(q[0],BP+0.5+e*0.8,-q[1]);
+    trays[i].rotation.y=p[2]+i*Math.PI/3;
+  }
+  lid.rotation.y=-THREE.MathUtils.degToRad(th);
+  lid.position.y=BP+H+1+e*1.6;
+  LB.base.position.y=BP/2+8;LB.peg.position.y=BP+12;LB.tray.position.y=BP+H/2+e*0.8;LB.lid.position.y=BP+H+LT/2+1+e*1.6;
+  labs.visible=e>5;
+  document.getElementById('oT').textContent=(Math.round(th*10)/10)+'°';
+  document.getElementById('oE').textContent=e;
+}
+[sT,sE].forEach(s=>s.addEventListener('input',()=>update()));update();
+document.querySelectorAll('#jump [data-a]').forEach(b=>b.addEventListener('click',()=>{sT.value=b.dataset.a;sT.dispatchEvent(new Event('input'));}));
+
+const views={iso:[540,500,630],top:[0,880,0.1],front:[0,110,950],bottom:[0,-880,0.1]};
+function setView(k){const p=views[k];camera.position.set(p[0],p[1],p[2]);controls.target.set(0,38,0);controls.update();
+  document.querySelectorAll('#views [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));}
+function tog(id,obj,fn){const b=document.getElementById(id);b.addEventListener('click',()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);fn(on);});}
+tog('bLid',lid,on=>{lid.visible=on;});
+tog('bTray',lid,on=>{trays.forEach(t=>{t.visible=on;});});
+tog('bPegLid',lid,on=>{pins.forEach(p=>{p.visible=on;});});
+tog('bPegBase',pegs,on=>{pegs.visible=on;});
+tog('bBase',baseG,on=>{baseG.visible=on;});
+tog('bDim',dims,on=>{dims.visible=on;});
+function showAll(){lid.visible=baseG.visible=dims.visible=pegs.visible=true;trays.forEach(t=>{t.visible=true;});pins.forEach(p=>{p.visible=true;});
+  ['bLid','bTray','bPegLid','bPegBase','bBase','bDim'].forEach(id=>document.getElementById(id).classList.add('on'));}
+
+document.querySelectorAll('#views [data-v]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.v;setView(k);
+  if(k==='bottom'){baseG.visible=false;document.getElementById('bBase').classList.remove('on');}
+}));
+let playing=false,dir=1,last=0,hold=0,ang=0;
+const bp=document.getElementById('bPlay');
+bp.addEventListener('click',()=>{playing=!playing;bp.textContent=playing?'⏸ Dừng':'▶ Chạy';bp.classList.toggle('on',playing);last=0;hold=0;if(playing){const v0=+sT.value;ang=v0;if(v0>=30)dir=-1;else if(v0<=0)dir=1;}});
+sT.addEventListener('input',()=>{if(playing){playing=false;bp.textContent='▶ Chạy';bp.classList.remove('on');}});
+document.getElementById('bReset').addEventListener('click',()=>{
+  playing=false;bp.textContent='▶ Chạy';bp.classList.remove('on');
+  sT.value=0;sE.value=0;showAll();update();setView('iso');});
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();setView('iso');
+(function loop(t){
+  requestAnimationFrame(loop);
+  if(playing){
+    if(last){const dt=Math.min((t-last)/1000,0.05);
+      if(hold>0){hold-=dt;}
+      else{let v=ang+dir*dt*10;
+        if(v>=30){v=30;dir=-1;hold=1.2;}else if(v<=0){v=0;dir=1;hold=1.2;}
+        ang=v;sT.value=v;update(v);}}
+    last=t;
+  }
+  controls.update();renderer.render(scene,camera);
+})(0);
+})();
+</script>
+
+</body></html>
